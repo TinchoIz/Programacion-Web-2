@@ -3,6 +3,9 @@
 
     $errores = [];
 
+    $usuario = "";
+    $email = "";
+
     if($_SERVER["REQUEST_METHOD"] == "POST") {
 
         if(isset($_POST["usuario"])) {
@@ -133,12 +136,12 @@
 
             <div class="campo-formulario">
                 <label for="usuario">Nombre de usuario</label>
-                <input type="text" id="usuario" name="usuario" maxlength="150" required>
+                <input type="text" id="usuario" name="usuario" maxlength="50" value="<?php echo htmlspecialchars($usuario); ?>" required>
             </div>
 
             <div class="campo-formulario">
                 <label for="email">Correo eletrónico</label>
-                <input type="email" id="email" name="email" maxlength="120" required>
+                <input type="email" id="email" name="email" maxlength="120" value="<?php echo htmlspecialchars($email); ?>" required>
             </div>
 
             <div class="campo-formulario">
