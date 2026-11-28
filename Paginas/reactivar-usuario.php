@@ -1,10 +1,6 @@
 <?php
-require_once __DIR__ . '/../Configuracion/sesion.php';
+require_once __DIR__ . '/../Configuracion/validar-sesion.php';
 
-if(!isset($_SESSION["usuario_id"])) {
-    header("Location: ./login.php");
-    exit;
-}
 
 if($_SESSION["rol"] !== "admin") {
     header("Location: ./bienvenida.php");
