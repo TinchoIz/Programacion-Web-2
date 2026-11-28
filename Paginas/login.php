@@ -1,5 +1,5 @@
 <?php
-    session_start();
+    require_once __DIR__ . '/../Configuracion/sesion.php';
 
     if(isset($_SESSION["usuario_id"])) {
         header("Location: ./bienvenida.php");
@@ -62,10 +62,32 @@
                     $_SESSION["usuario"] = $usuarioEncontrado["usuario"];
                     $_SESSION["rol"] = $usuarioEncontrado["rol"];
 
+                    $esHttps =(
+                        isset($_SERVER["HTTPS"]) &&
+                        $_SERVER["HTTPS"] !== "off"
+                    );
+                    $opcionesCookie = [
+                        "expires" => time() + (30 * 24 * 60 * 60),
+                        "path" => "/",
+                        "secure" => $esHttps,
+                        "httponly" => true,
+                        "samesite" => "Lax"
+                    ];
+
                     if(isset($_POST["recordar"])) {
-                        setcookie("usuario_recordado", $usuarioEncontrado["usuario"], time() + (30 * 24 * 60 * 60), "/" );
+                        setcookie (
+                            "usuario_recordado",
+                            $usuarioEncontrado["usuario"],
+                            $opcionesCookie
+                        );
                     } else {
-                        setcookie("usuario_recordado", "", time() - 3600, "/");
+                        $opcionesCookie["expires"] = time() - 3600;
+
+                        setcookie(
+                            "usuario_recordado",
+                            "",
+                            $opcionesCookie
+                        );
                     }
 
                     header("Location: ./bienvenida.php");
