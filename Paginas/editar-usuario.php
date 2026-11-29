@@ -68,6 +68,26 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
         $errores[] = "No se recibió el correo electrónico.";
     }
 
+    $rol = $usuarioEditar["rol"];
+
+    if ($id == $_SESSION["usuario_id"]) {
+
+        if (isset($_POST["rol"]) && $_POST["rol"] !== $rol) {
+        $errores[] = "No podés modificar el rol de tu propia cuenta.";
+        }
+    } else {
+        if (
+         isset($_POST["rol"]) &&
+            ($_POST["rol"] === "usuario" || $_POST["rol"] === "admin")
+        ) {
+            $rol = $_POST["rol"];
+        } else {
+            $errores[] = "Seleccioná un rol válido.";
+        }
+    }
+
+    $usuarioEditar["rol"] = $rol;
+
     if(isset($usuario)) {
         $usuarioEditar["usuario"] = $usuario;
         }
@@ -105,10 +125,10 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
         mysqli_stmt_close($consulta);
         
         if(empty($errores)) {
-            $sql = "UPDATE usuarios SET usuario = ?, email = ? WHERE id = ?";
+            $sql = "UPDATE usuarios SET usuario = ?, email = ?, rol = ? WHERE id = ?";
             $consulta = mysqli_prepare($conexion, $sql);
 
-            mysqli_stmt_bind_param($consulta, "ssi", $usuario, $email, $id);
+            mysqli_stmt_bind_param($consulta, "sssi", $usuario, $email, $rol, $id);
             mysqli_stmt_execute($consulta);
 
             mysqli_stmt_close($consulta);
@@ -176,6 +196,33 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
                 <input type="email" id="email" name="email" maxlength="120" 
                 value="<?php echo htmlspecialchars($usuarioEditar["email"]); ?>" required>
             </div>
+
+        <?php if ($id != $_SESSION["usuario_id"]) { ?>
+            <div class="campo-formulario">
+                <label for="rol">Rol de la cuenta</label>
+
+                <select id="rol" name="rol" required>
+                <option value="usuario"
+                    <?php if ($usuarioEditar["rol"] === "usuario") {
+                        echo "selected";
+                    } ?>>
+                    Usuario
+                </option>
+
+                <option value="admin"
+                    <?php if ($usuarioEditar["rol"] === "admin") {
+                        echo "selected";
+                    } ?>>
+                    Administrador
+                </option>
+                 </select>
+            </div>
+
+        <?php } else { ?>
+
+            <p>No podés modificar el rol de tu propia cuenta.</p>
+
+        <?php } ?>
 
             <button type="submit" class="boton-contacto">Guardar cambios</button>
         </form>
