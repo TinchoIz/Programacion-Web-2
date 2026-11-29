@@ -10,7 +10,7 @@ require_once __DIR__ . '/../Configuracion/config.php';
                     Hola, <?php echo htmlspecialchars($_SESSION["usuario"]); ?>
                 </span>  
                 
-                <a href="<?= BASE_URL ?>/Paginas/login.php">Mi cuenta</a>
+                <a href="<?= BASE_URL ?>/Paginas/perfil.php">Mi cuenta</a>
             
             <?php
             if($_SESSION["rol"] === "admin") {
