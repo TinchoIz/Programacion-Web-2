@@ -228,6 +228,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
                 <a href="./cambiar-password.php">Cambiar mi contraseña</a>
 
+                <p>
+                    <a href="./bienvenida.php">Volver a mi cuenta</a>
+                </p>
+
             </form>
         </section>
     </main>

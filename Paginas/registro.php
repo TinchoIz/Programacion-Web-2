@@ -5,6 +5,7 @@
 
     $usuario = "";
     $email = "";
+    $bando = "rebeldes";
 
     if($_SERVER["REQUEST_METHOD"] == "POST") {
 
@@ -46,6 +47,13 @@
                 $errores[] = "No se recibió la contraseña.";
             }
 
+            $bando = $_POST["bando"] ?? "";
+
+            if($bando !== "oscuro" && $bando !== "rebeldes") {
+                $errores[] = "Seleccioná un bando válido.";
+                $bando = "rebeldes";
+            }
+
             if(empty($errores)){
                 require_once '../Configuracion/conexion.php';
             
@@ -76,10 +84,10 @@
                 if(empty($errores)) {
                     $passwordHash = password_hash($password, PASSWORD_DEFAULT);
 
-                    $sql = "INSERT INTO usuarios(usuario, email, password) VALUES (?, ?, ?)";
+                    $sql = "INSERT INTO usuarios(usuario, email, password, bando) VALUES (?, ?, ?, ?)";
                     $consulta = mysqli_prepare($conexion, $sql);
 
-                    mysqli_stmt_bind_param($consulta, "sss", $usuario, $email, $passwordHash);
+                    mysqli_stmt_bind_param($consulta, "ssss", $usuario, $email, $passwordHash, $bando);
                     mysqli_stmt_execute($consulta);
 
                     mysqli_stmt_close($consulta);
@@ -108,6 +116,7 @@
     <link rel="icon" href="../Recursos/Iconos/favicon-vader-pixel.ico">
     <link rel="stylesheet" href="../Estilos/general.css?v=2">
     <link rel="stylesheet" href="../Estilos/contacto.css">
+    <link rel="stylesheet" href="../Estilos/perfil.css">
 </head>
 <body>
     
@@ -149,6 +158,40 @@
                 <input type="password" id="password" name="password" required>
             </div>
 
+            <fieldset class="selector-bando">
+                <legend>Elegí tu bando</legend>
+
+            <input type="hidden" id="bando" name="bando" value="<?php echo htmlspecialchars($bando); ?>">
+
+            <div class="opciones-bando">
+                <div class="opcion-bando">
+                    <button type="button" id="boton-oscuro" class="boton-bando">
+                        <img src="../Recursos/Imagenes/Bandos/imperio-generado.png" alt="Elegir el lado oscuro" width="80" height="80">
+                    </button>
+                    <span>Lado oscuro</span>
+            </div>
+
+            <div class="opcion-bando">
+                <button type="button" id="boton-rebeldes" class="boton-bando">
+                    <img src="../Recursos/Imagenes/Bandos/rebeldes-generado.png" alt="Elegir a los rebeldes" width="80" height="80">
+                </button>
+                <span>Rebeldes</span>
+            </div>
+        </div>
+
+            <p id="mensaje-bando">
+                Bando elegido:
+            <?php
+
+            if ($bando === "oscuro") {
+                echo "Lado oscuro";
+            } else {
+                echo "Rebeldes";
+            }
+            ?>
+            </p>
+        </fieldset>
+
             <button type="submit" class="boton-contacto">Crear cuenta</button>
         </form>
 
@@ -159,6 +202,23 @@
             <?php 
         include_once '../Componentes/footer.php';
     ?>
+
+    <script>
+        const campoBando = document.getElementById("bando");
+        const botonOscuro = document.getElementById("boton-oscuro");
+        const botonRebeldes = document.getElementById("boton-rebeldes");
+        const mensajeBando = document.getElementById("mensaje-bando");
+
+        botonOscuro.addEventListener("click", function () {
+            campoBando.value = "oscuro";
+            mensajeBando.textContent = "Bando elegido: Lado oscuro";
+        });
+
+        botonRebeldes.addEventListener("click", function () {
+            campoBando.value = "rebeldes";
+            mensajeBando.textContent = "Bando elegido: Rebeldes";
+        });
+    </script>
 
 </body>
 </html>
