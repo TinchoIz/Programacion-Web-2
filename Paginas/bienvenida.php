@@ -26,6 +26,8 @@ require_once __DIR__ . '/../Configuracion/validar-sesion.php';
                 Ya ingresaste al Cuartel General.
             </p>
 
+            <a href="./perfil.php" class="boton-contacto enlace-perfil">Editar mi perfil</a>
+
             <form action="./logout.php" method="post">
             <button type="submit" class="boton-contacto">
                 Cerrar sesión

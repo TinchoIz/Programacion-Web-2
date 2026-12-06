@@ -85,6 +85,11 @@
     color: black;
 }
 
+.enlace-perfil{
+    width: fit-content;
+    text-align: center;
+    text-decoration: none;
+}
 
 /* Vista Tablet */
 

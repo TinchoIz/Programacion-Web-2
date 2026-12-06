@@ -41,3 +41,39 @@
     margin-top: 18px;
     color: #ffe81f;
 }
+
+.perfil-oscuro .titulo-introduccion-pagina,
+.perfil-oscuro .boton-contacto {
+    color: #ff5555;
+    border-color: #ff5555;
+    background-color: #291414;
+}
+
+.perfil-oscuro .campo-formulario label,
+.perfil-oscuro #mensaje-bando {
+    color: #ff5555;
+}
+
+.perfil-oscuro .boton-contacto:hover,
+.perfil-oscuro .boton-bando:hover {
+    border-color: #ff5555;
+    background-color: #421c1c;
+}
+
+.perfil-rebeldes .titulo-introduccion-pagina,
+.perfil-rebeldes .boton-contacto {
+    color: #ff892e;
+    border-color: #ff892e;
+    background-color: #291d14;
+}
+
+.perfil-rebeldes .campo-formulario label,
+.perfil-rebeldes #mensaje-bando {
+    color: #ff892e;
+}
+
+.perfil-rebeldes .boton-contacto:hover,
+.perfil-rebeldes .boton-bando:hover {
+    border-color: #ff892e;
+    background-color: #422b1c;
+}

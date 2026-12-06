@@ -19,6 +19,13 @@ if (!$usuarioPerfil) {
     exit;
 }
 
+if($usuarioPerfil["bando"] === "oscuro") {
+    $claseBando = "perfil-oscuro";
+} else{
+    $claseBando = "perfil-rebeldes";
+}
+
+
 $errores = [];
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
@@ -133,7 +140,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <body>
     <?php include_once '../Componentes/header.php'; ?>
 
-    <main>
+    <main class="<?php echo $claseBando; ?>">
         <section class="section-introduccion-pagina">
             <h1 class="titulo-introduccion-pagina">MI PERFIL</h1>
 
