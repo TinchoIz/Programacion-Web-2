@@ -29,6 +29,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $errores[] = "La nueva contraseña y su repetición no coinciden.";
     }
 
+try {
 if (empty($errores)) {
     $idUsuario = (int) $_SESSION["usuario_id"];
 
@@ -72,6 +73,10 @@ if (empty($errores)) {
         header("Location: " . BASE_URL . "/Paginas/perfil.php");
         exit;
     }
+}
+
+} catch (mysqli_sql_exception $error) {
+    $errores[] = "No se pudo procesar el cambio de contraseña. Intentá nuevamente más tarde.";
 }
 
 }

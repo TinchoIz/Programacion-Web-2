@@ -9,11 +9,16 @@ if($_SESSION["rol"] !== "admin") {
 
 require_once '../Configuracion/conexion.php';
 
+try {
 $sql = "SELECT id, usuario, email, rol, activo FROM usuarios ORDER BY id";
 $consulta = mysqli_prepare($conexion, $sql);
 
 mysqli_stmt_execute($consulta);
 $resultado = mysqli_stmt_get_result($consulta);
+
+} catch (mysqli_sql_exception $error) {
+    exit("No se pudo cargar la lista de usuarios. Intentá nuevamente más tarde.");
+}
 
 ?>
 
@@ -37,9 +42,12 @@ $resultado = mysqli_stmt_get_result($consulta);
             </h1>
 
             <p class="texto-introduccion-pagina">
-                Administra a los usuarios de la pagina.
+                Administrá los usuarios y las categorías del foro.
             </p>
-
+               
+            <p class="texto-introduccion-pagina">
+                <a href="./admin-tematicas.php">Administrar categorías del foro</a>
+            </p>
         </section>
 
         <?php

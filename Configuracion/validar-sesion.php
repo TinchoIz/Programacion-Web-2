@@ -11,16 +11,21 @@ require_once __DIR__ . '/conexion.php';
 
 $idUsuario = (int) $_SESSION["usuario_id"];
 
-$sql = "SELECT id, usuario, rol, activo FROM usuarios WHERE id = ?";
-$consulta = mysqli_prepare($conexion, $sql);
+try {
+    $sql = "SELECT id, usuario, rol, activo FROM usuarios WHERE id = ?";
+    $consulta = mysqli_prepare($conexion, $sql);
 
-mysqli_stmt_bind_param($consulta, "i", $idUsuario);
-mysqli_stmt_execute($consulta);
+    mysqli_stmt_bind_param($consulta, "i", $idUsuario);
+    mysqli_stmt_execute($consulta);
 
-$resultado = mysqli_stmt_get_result($consulta);
-$usuarioActual = mysqli_fetch_assoc($resultado);
+    $resultado = mysqli_stmt_get_result($consulta);
+    $usuarioActual = mysqli_fetch_assoc($resultado);
 
-mysqli_stmt_close($consulta);
+    mysqli_stmt_close($consulta);
+
+} catch (mysqli_sql_exception $error) {
+    exit("No se pudo verificar tu cuenta. Intentá nuevamente más tarde.");
+}
 
 if (!$usuarioActual || (int) $usuarioActual["activo"] !== 1) {
     $_SESSION = [];

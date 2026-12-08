@@ -26,6 +26,7 @@ if($id <= 0 || $id == $_SESSION["usuario_id"]) {
 
 require_once '../Configuracion/conexion.php';
 
+try {
 $sql = "UPDATE usuarios SET activo = 1 WHERE id = ? AND activo = 0";
 $consulta = mysqli_prepare($conexion, $sql);
 
@@ -40,3 +41,7 @@ mysqli_stmt_close($consulta);
 
 header("Location: ./admin.php");
 exit;
+
+} catch (mysqli_sql_exception $error) {
+    exit("No se pudo reactivar al usuario. Intentá nuevamente más tarde.");
+}

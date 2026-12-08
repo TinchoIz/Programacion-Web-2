@@ -28,6 +28,8 @@ require_once __DIR__ . '/../Configuracion/validar-sesion.php';
 
             <a href="./perfil.php" class="boton-contacto enlace-perfil">Editar mi perfil</a>
 
+            <a href="./foro.php" class="boton-contacto enlace-perfil">Entrar al foro</a>
+
             <form action="./logout.php" method="post">
             <button type="submit" class="boton-contacto">
                 Cerrar sesión

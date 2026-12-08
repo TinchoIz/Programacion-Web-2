@@ -53,10 +53,10 @@
                 $errores[] = "Seleccioná un bando válido.";
                 $bando = "rebeldes";
             }
-
+        
             if(empty($errores)){
                 require_once '../Configuracion/conexion.php';
-            
+         try {   
                 $sql = "SELECT id FROM usuarios WHERE usuario = ?";
                 $consulta = mysqli_prepare($conexion, $sql);
 
@@ -97,10 +97,11 @@
                     header("Location: ./login.php");
                     exit;
                 }
+                } catch (mysqli_sql_exception $error) {
+                    $errores[] = "No se pudo completar el registro. Intentá nuevamente más tarde.";
+                }
             }
-    
-        }    
-
+        }
 ?>
     
 <!DOCTYPE html>

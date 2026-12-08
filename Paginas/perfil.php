@@ -3,16 +3,21 @@ require_once __DIR__ . '/../Configuracion/validar-sesion.php';
 
 $idUsuario = (int) $_SESSION["usuario_id"];
 
-$sql = "SELECT id, usuario, email, rol, bando FROM usuarios WHERE id = ?";
-$consulta = mysqli_prepare($conexion, $sql);
+try {
+    $sql = "SELECT id, usuario, email, rol, bando FROM usuarios WHERE id = ?";
+    $consulta = mysqli_prepare($conexion, $sql);
 
-mysqli_stmt_bind_param($consulta, "i", $idUsuario);
-mysqli_stmt_execute($consulta);
+    mysqli_stmt_bind_param($consulta, "i", $idUsuario);
+    mysqli_stmt_execute($consulta);
 
-$resultado = mysqli_stmt_get_result($consulta);
-$usuarioPerfil = mysqli_fetch_assoc($resultado);
+    $resultado = mysqli_stmt_get_result($consulta);
+    $usuarioPerfil = mysqli_fetch_assoc($resultado);
 
-mysqli_stmt_close($consulta);
+    mysqli_stmt_close($consulta);
+
+} catch (mysqli_sql_exception $error) {
+    exit("No se pudo cargar el perfil. Intentá nuevamente más tarde.");
+}
 
 if (!$usuarioPerfil) {
     header("Location: " . BASE_URL . "/Paginas/logout.php");
@@ -68,7 +73,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         } else {
             $usuarioPerfil["bando"] = $bando;
     }
-
+try {
     if (empty($errores)) {
         $sql = "SELECT id FROM usuarios WHERE usuario = ? AND id != ?";
         $consulta = mysqli_prepare($conexion, $sql);
@@ -119,6 +124,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         header("Location: " . BASE_URL . "/Paginas/perfil.php");
         exit;
+    }
+    } catch (mysqli_sql_exception $error) {
+        $errores[] = "No se pudieron guardar los cambios. Intentá nuevamente más tarde.";
     }
 }
 

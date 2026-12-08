@@ -1,6 +1,7 @@
 <?php
     require_once __DIR__ . '/../Configuracion/sesion.php';
 
+
     if(isset($_SESSION["usuario_id"])) {
         header("Location: ./bienvenida.php");
         exit;
@@ -18,6 +19,7 @@
         
         if(isset($_POST["usuario"])) {
             $usuario = trim($_POST["usuario"]);
+            $usuarioRecordado = $usuario;
 
             if(empty($usuario)) {
                 $errores[] = "El nombre de usuario no puede estar vacío.";
@@ -41,8 +43,10 @@
         
         require_once '../Configuracion/conexion.php';
 
-        $sql = "SELECT id, usuario, password, rol, activo FROM usuarios WHERE usuario = ?";
+try {
 
+        $sql = "SELECT id, usuario, password, rol, activo FROM usuarios WHERE usuario = ?";
+        
         $consulta = mysqli_prepare($conexion, $sql);
 
         mysqli_stmt_bind_param($consulta, "s", $usuario);
@@ -99,14 +103,18 @@
             } else {
                 $errores[] = "el usuario o la contraseña son incorrectos.";
             }
-        } else {
+                } else {
             $errores[] = "El usuario o la contraseña son incorrectos.";
         }
 
-            }
+        } catch (mysqli_sql_exception $error) {
+            $errores[] = "No se pudo procesar el ingreso. Intentá nuevamente más tarde.";
         }
 
-    ?>
+    }
+}
+
+?>
     
 <!DOCTYPE html>
 <html lang="es">

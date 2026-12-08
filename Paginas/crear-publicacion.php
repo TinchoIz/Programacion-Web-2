@@ -26,7 +26,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     } elseif (strlen($contenido) > 10000) {
         $errores[] = "El contenido no puede superar los 10000 bytes.";
     }
-
+ try {
     if (empty($errores)) {
         $sql = "SELECT id FROM tematicas WHERE id = ? AND activo = 1";
         $consulta = mysqli_prepare($conexion, $sql);
@@ -66,18 +66,27 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         header("Location: ./foro.php");
         exit;
     }
+
+    } catch (mysqli_sql_exception $error) {
+        $errores[] = "No se pudo crear la publicación. Intentá nuevamente más tarde.";
+    }
 }
 
-$sql = "SELECT id, nombre
-        FROM tematicas
-        WHERE activo = 1
-        ORDER BY nombre";
+try {
+    $sql = "SELECT id, nombre
+            FROM tematicas
+            WHERE activo = 1
+            ORDER BY nombre";
 
-$consulta = mysqli_prepare($conexion, $sql);
-mysqli_stmt_execute($consulta);
+    $consulta = mysqli_prepare($conexion, $sql);
+    mysqli_stmt_execute($consulta);
 
-$resultadoTematicas = mysqli_stmt_get_result($consulta);
-mysqli_stmt_close($consulta);
+    $resultadoTematicas = mysqli_stmt_get_result($consulta);
+    mysqli_stmt_close($consulta);
+
+} catch (mysqli_sql_exception $error) {
+    exit("No se pudieron cargar las categorías. Intentá nuevamente más tarde.");
+}
 
 ?>
 

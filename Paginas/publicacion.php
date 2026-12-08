@@ -3,7 +3,9 @@ require_once __DIR__ . '/../Configuracion/validar-sesion.php';
 
 $idPublicacion = (int) ($_GET["id"] ?? 0);
 
+try {
 $sql = "SELECT publicaciones.id,
+               publicaciones.usuario_id,
                publicaciones.titulo,
                publicaciones.contenido,
                publicaciones.fecha_creacion,
@@ -25,6 +27,10 @@ $publicacion = mysqli_fetch_assoc($resultado);
 
 mysqli_stmt_close($consulta);
 
+} catch (mysqli_sql_exception $error) {
+    exit("No se pudo cargar la publicación. Intentá nuevamente más tarde.");
+}
+
 if (!$publicacion) {
     header("Location: ./foro.php");
     exit;
@@ -41,7 +47,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     } elseif (strlen($textoComentario) > 10000) {
         $erroresComentario[] = "El comentario es demasiado largo. Escribí una respuesta más breve.";
     }
-
+try {
     if (empty($erroresComentario)) {
         $usuarioId = (int) $_SESSION["usuario_id"];
 
@@ -65,8 +71,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         header("Location: ./publicacion.php?id=" . $idPublicacion);
         exit;
     }
+     } catch (mysqli_sql_exception $error) {
+        $erroresComentario[] = "No se pudo guardar el comentario. Intentá nuevamente más tarde.";
+    }
 }
-
+try {
 $sql = "SELECT comentarios.id,
                comentarios.usuario_id,
                comentarios.contenido,
@@ -84,6 +93,10 @@ mysqli_stmt_execute($consulta);
 
 $resultadoComentarios = mysqli_stmt_get_result($consulta);
 mysqli_stmt_close($consulta);
+
+} catch (mysqli_sql_exception $error) {
+    exit("No se pudieron cargar los comentarios. Intentá nuevamente más tarde.");
+}
 
 ?>
 
@@ -128,6 +141,24 @@ mysqli_stmt_close($consulta);
                 </p>
 
                 <div class="contenido-publicacion"><?php echo htmlspecialchars($publicacion["contenido"]); ?></div>
+
+                <?php
+                if ((int) $publicacion["usuario_id"] === (int) $_SESSION["usuario_id"] || $_SESSION["rol"] === "admin") {
+                    ?>
+                        <p>
+                            <a href="./editar-publicacion.php?id=<?php echo (int) $publicacion["id"]; ?>" class="boton-contacto enlace-perfil">
+                                Editar publicación
+                            </a>
+                        </p>
+
+                        <form action="./baja-publicacion.php" method="post">
+                            <input type="hidden" name="publicacion_id" value="<?php echo (int) $publicacion["id"]; ?>">
+                                <button type="submit" class="boton-contacto boton-borrar-publicacion">
+                                    Borrar publicación
+                                </button>
+                        </form>
+                    <?php } 
+                ?>
             </article>
         </section>
 

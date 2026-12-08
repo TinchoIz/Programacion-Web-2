@@ -16,6 +16,8 @@ $baseDatos = "if0_43330111_holocron";
 
 }
 
+mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+
 try{
     $conexion = mysqli_connect($host, $user, $pass, $baseDatos);
 

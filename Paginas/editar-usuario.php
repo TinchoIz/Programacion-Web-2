@@ -21,6 +21,7 @@ if($id <= 0) {
 
 require_once '../Configuracion/conexion.php';
 
+try {
 $sql = "SELECT id, usuario, email, rol, activo FROM usuarios WHERE id = ?";
 
 $consulta = mysqli_prepare($conexion, $sql);
@@ -32,6 +33,10 @@ $resultado = mysqli_stmt_get_result($consulta);
 $usuarioEditar = mysqli_fetch_assoc($resultado);
 
 mysqli_stmt_close($consulta);
+
+} catch (mysqli_sql_exception $error) {
+    exit("No se pudieron cargar los datos del usuario. Intentá nuevamente más tarde.");
+}
 
 if(!$usuarioEditar) {
     header("Location: ./admin.php");
@@ -96,7 +101,8 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
         $usuarioEditar["email"] = $email;
         }
 
-    if (empty($errores)) {
+    try {
+        if (empty($errores)) {
 
         $sql = "SELECT id FROM usuarios WHERE usuario = ? AND id !=?";
         $consulta = mysqli_prepare($conexion, $sql);
@@ -144,6 +150,10 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
         }
 
         }
+
+        } catch (mysqli_sql_exception $error) {
+        $errores[] = "No se pudieron guardar los datos del usuario. Intentá nuevamente más tarde.";
+    }
     
     }
 

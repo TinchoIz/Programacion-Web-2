@@ -50,3 +50,43 @@
     background-color: #ffe81f;
     color: #000;
 }
+
+.contenedor-tematicas {
+    max-width: 1100px;
+    margin: 0 auto 40px;
+    padding: 0 20px;
+    overflow-x: auto;
+}
+
+.tabla-tematicas {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #111;
+}
+
+.tabla-tematicas th,
+.tabla-tematicas td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #444;
+}
+
+.tabla-tematicas th {
+    color: #ffe81f;
+}
+
+.boton-estado-tematica {
+    margin-top: 8px;
+    padding: 6px 12px;
+    border: 1px solid #ffe81f;
+    border-radius: 6px;
+    background-color: transparent;
+    color: #ffe81f;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.boton-estado-tematica:hover {
+    background-color: #ffe81f;
+    color: #000;
+}
