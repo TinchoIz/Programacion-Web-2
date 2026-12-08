@@ -1,0 +1,40 @@
+.categorias-foro {
+    max-width: 1000px;
+    margin: 0 auto 40px;
+    padding: 0 20px;
+}
+
+.categorias-foro h2 {
+    color: #ffe81f;
+    margin-bottom: 20px;
+}
+
+.categoria-foro {
+    background-color: #111;
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+.categoria-foro h3 {
+    color: #ffe81f;
+    margin: 0 0 10px;
+}
+
+.categoria-foro p {
+    color: #fff;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.categorias-foro .boton-contacto {
+    margin-bottom: 25px;
+}
+
+.contenido-publicacion {
+    margin-top: 24px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+}
